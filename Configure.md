@@ -11,4 +11,10 @@ The content for both of these files is identical.  Click [here](Configure-App.co
 
 Log4Net is used to produce both application logs and logs containing exported JSON key/value pairs when using the Logging Output component. The application produces logging useful for troubleshooting and/or execution tracking purposes.  At the time this was written, the only data output method was to use the Logging Output component.  If a future version does not use the Logging Output component, the Log4Net configuration will only apply to logs produced for application logging.
 
+There are 3 files available for configuring Log4Net that are located in the same directory as the executable:
+
+- **CxAnalytixCLI.log4net:** Used by the CxAnalyticsCLI executable.
+- **CxAnalytixDaemon.log4net:** Used by the CxAnalytixDaemon executable (Linux platform)
+- **CxAnalytixService.exe.config:** Used by the CxAnalytixService executable (Windows platform)
+
 Click [here](Configure-Log4Net) for instructions about configuring Log4Net.
