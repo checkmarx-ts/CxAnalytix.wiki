@@ -3,3 +3,5 @@
 [Installing](Installation)
 
 [Configuring](Configure)
+
+[Splunk](Splunk)
