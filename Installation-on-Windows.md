@@ -19,5 +19,5 @@ The service can be started or stopped from the service control manager.  The ser
 
 ### *Before execution can be successful, you must configure the installed application.*
 
-TODO: Document configuration
+Click [here](Configure) for configuration documentation.
 
