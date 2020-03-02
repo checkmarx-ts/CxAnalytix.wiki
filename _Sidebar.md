@@ -1,0 +1,2 @@
+[Installing](Installation)
+[Configuring](Configure)
