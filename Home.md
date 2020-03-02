@@ -15,7 +15,7 @@ The application is written using C# .Net Core and is therefore executable on Lin
 * Windows Service - A service that can be installed on Windows to automatically start and run in the background when Windows is started.
 * Linux Daemon - A Daemon with a systemd service definition to automatically start and run in the background with Linux is started.
 
-TODO: Link to workflow documentation
+Please see the [Workflow](Workflow) documentation for a description of how the program crawls and collects data.
 
 # Quick Start How-Tos
 
@@ -24,13 +24,17 @@ TODO: Link to workflow documentation
 Currently a running binary is obtained from a build.  At some point in the future, a tarball will be provided containing executable artifacts.
 
 TODO: Document how to build
+
 TODO: Document how to install
-TODO: Document how to configure
+
+HowTo: [Configure](Configure) the installed system.
 
 
 ## HowTo: Start Development
 
 TODO: Document how to build
-TODO: Document how to configure
+
+HowTo: [Configure](Configure) the installed system.
+
 TODO: Document how to use in a development environment
 
