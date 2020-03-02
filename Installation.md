@@ -1,3 +1,3 @@
 
-- [Installation on Linux](wiki/Installation-on-Linux)
-- [Installation on Windows](wiki/Installation-on-Windows)
+- [Installation on Linux](Installation-on-Linux)
+- [Installation on Windows](Installation-on-Windows)
