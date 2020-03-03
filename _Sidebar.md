@@ -6,4 +6,6 @@
 
 [Configuring](Configure)
 
-[Splunk](Splunk)
+**Platform Integrations**
+
+&nbsp;&nbsp;&nbsp;&nbsp;[Splunk](Splunk)
