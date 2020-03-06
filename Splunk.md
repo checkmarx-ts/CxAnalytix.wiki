@@ -33,4 +33,5 @@ The source types on the Splunk server need to be configured to appropriately par
 LINE_BREAKER=([\r\n]+)\
 KV_MODE=json
 TRUNCATE=0
+SHOULD_LINEMERGE=false
 ```
