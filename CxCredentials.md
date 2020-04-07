@@ -10,5 +10,5 @@ Note that at the first run of the program, this element is encrypted.  To change
 | Attribute | Description |
 | --- | --- |
 | Username | The Checkmarx SAST username to use when authenticating with the Checkmarx API. |
-|Password| The password for the user account to use when authenticating with the Checkmarx API. |
+|Password| The password for the user account to use when authenticating with the Checkmarx API. If there are special characters in the password, they need to be encoded.  (e.g. & = &amp;)|
 |Token| Not currently supported.|
