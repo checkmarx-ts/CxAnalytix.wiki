@@ -12,13 +12,13 @@ Assuming an installed forwarder is able to connect to the desired Splunk instanc
 sourcetype=CxAnalytix_app
 
 [monitor://{path to logs}/sast_scan_summary*log*]
-sourcetype=CxAnalytix_sast_summary
+sourcetype=sast_summary
 
 [monitor://{path to logs}/sast_scan_detail*log*]
-sourcetype=CxAnalytix_sast_detail
+sourcetype=sast_detail
 
 [monitor://{path to logs}/sast_project_info*log*]
-sourcetype=CxAnalytix_sast_project_info
+sourcetype=sast_project_info
 
 ...
 
