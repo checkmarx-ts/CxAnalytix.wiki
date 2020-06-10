@@ -1,7 +1,5 @@
 [Home](Home)
 
-[Workflow](Workflow)
-
 [Installing](Installation)
 
 [Configuring](Configure)
