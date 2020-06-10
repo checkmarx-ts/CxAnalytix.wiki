@@ -16,17 +16,43 @@ An example of the execution configuration element is shown below:
                       />
 ```
 
-Each attribute can be configured as follows:
+The configuration of the fields in this elemen varies depending on which output implementation being used.
+
+#### Common Configuration Attributes
 
 | Attribute | Description |
 | --- | --- |
 |ConcurrentThreads|The number of reports that are processed concurrently.|
-|StateDataStoragePath| A path to a folder where the state data that is persisted between each scan is stored.|
-|ProcessPeriodMinutes| *Ignored by the CxAnalytixCLI.* The number of minutes the service waits between performing scans for new scan results.|
-|OutputFactoryClassPath| Currently only supports the value "CxAnalytics.Out.Log4NetOutput.LoggerOutFactory, Log4NetOutput".  Other values will prevent the program from operating.|
-|SASTScanSummaryRecordName|Set to the record name for the SAST Scan Summary record as understood by the Output Factory implementation.  This currently matches the name of a Log4Net logger.|
-|SASTScanDetailRecordName|Set to the record name for the SAST Scan Detail record as understood by the Output Factory implementation.  This currently matches the name of a Log4Net logger.|
-|SCAScanSummaryRecordName|Set to the record name for the  SCA Scan Summary record as understood by the Output Factory implementation.  This currently matches the name of a Log4Net logger.
-|SCAScanDetailRecordName|Set to the record name for the SCA Scan Detail record as understood by the Output Factory implementation.  This currently matches the name of a Log4Net logger.
-|ProjectInfoRecordName|Set to the record name for the Project Info record as understood by the Output Factory implementation.  This currently matches the name of a Log4Net logger.
-|PolicyViolationsRecordName|Set to the record name for the Policy Violations record as understood by the Output Factory implementation.  This currently matches the name of a Log4Net logger.
+|StateDataStoragePath| A path to a folder where the state data that is persisted between each scan is stored. **It is an exceptionally good idea to periodically back up the state data file.**  The state data file is used to store the scans to crawl on each execution; the initial execution crawls ALL scans and creates the state data file named `CxAnalytixExportState.json`.  The file can be deleted to force a full scan crawl.|
+|ProcessPeriodMinutes| *(Ignored by the CxAnalytixCLI)* The number of minutes the service waits between performing scans for new scan results.|
+|InstanceId| *(Optional)* A static value added to each data record to indicate the SAST instance from which the record originated. |
+
+
+Modify the remaining attributes based on your chosen output method.
+
+#### Attributes for Logging Output 
+
+| Attribute | Description |
+| --- | --- |
+|OutputFactoryClassPath| Must be "CxAnalytics.Out.Log4NetOutput.LoggerOutFactory, Log4NetOutput" otherwise the output component will not load properly.  |
+|SASTScanSummaryRecordName| The value matches the `name` attribute of the `<logger>` element in the [Log4Net](Configure-Log4Net) configuration that will log SAST Scan Summary records.|
+|SASTScanDetailRecordName|The value matches the `name` attribute of the `<logger>` element in the [Log4Net](Configure-Log4Net) configuration that will log SAST Scan Detail records.|
+|SCAScanSummaryRecordName|The value matches the `name` attribute of the `<logger>` element in the [Log4Net](Configure-Log4Net) configuration that will log OSA Scan Summary records.|
+|SCAScanDetailRecordName|The value matches the `name` attribute of the `<logger>` element in the [Log4Net](Configure-Log4Net) configuration that will log OSA Scan Detail records.|
+|ProjectInfoRecordName|The value matches the `name` attribute of the `<logger>` element in the [Log4Net](Configure-Log4Net) configuration that will log Project Info records. |
+|PolicyViolationsRecordName|The value matches the `name` attribute of the `<logger>` element in the [Log4Net](Configure-Log4Net) configuration that will log Policy Violation records.|
+
+
+
+#### Attributes for MongoDB Output
+
+| Attribute | Description |
+| --- | --- |
+|OutputFactoryClassPath| Must be "CxAnalytix.Out.MongoDBOutput.MongoDBOutFactory, MongoDBOutput" otherwise the output component will not load properly. |
+|SASTScanSummaryRecordName| Set to the name of the collection where SAST Scan Summary records will be written. |
+|SASTScanDetailRecordName|Set to the name of the collection where SAST Scan Detail records will be written. |
+|SCAScanSummaryRecordName|Set to the name of the collection where OSA Scan Summary records will be written.  |
+|SCAScanDetailRecordName|Set to the name of the collection where SAST Scan Detail records will be written. |
+|ProjectInfoRecordName|Set to the name of the collection where Project Info records will be written.  |
+|PolicyViolationsRecordName|Set to the name of the collection where Policy Violation records will be written. |
+

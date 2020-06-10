@@ -61,7 +61,7 @@ Configuration is required before execution. At a minimum, replace the default va
 
 Configure your environment settings in ```C:\ProgramData\checkmarx\CxAnalytix\artifacts\Release\dotnet.exe.config```.
 
-See https://github.com/checkmarx-ts/CxAnalytix/wiki/Configure for in depth configuration documentation.
+See [Configure](Configure) for in depth configuration documentation.
 
 ## Run the CLI
 The CLI will extract analytix from all scans in your Checkmarx instance. Avoid doing this in production without testing first.
@@ -80,37 +80,7 @@ Last export date for projects is tracked in a state file on the file system. You
 
 If you run the CLI again it will only look for scans since the last check date. Try deleting the state file and running the CLI again to recreate all your data. 
 
-
-### Troubleshooting
-
-#### Configuration file missing
-If you get this error:
-
-```
-Unhandled Exception: System.TypeInitializationException: The type initializer for 'CxAnalytix.Configuration.Config' threw an exception. ---> System.IO.FileNotFoundException: Configuration file missing.
-   at CxAnalytix.Configuration.Config..cctor() in c:\programdata\checkmarx\CxAnalytix\Configuration\Config.cs:line 26
-   --- End of inner exception stack trace ---
-   at CxAnalytixCLI.Program.Main(String[] args) in c:\programdata\checkmarx\CxAnalytix\CxAnalytixCLI\Program.cs:line 47
-```
-
-Try setting your current directory to the same directory as the CxAnalytixCLI.dll e.g.
-
-```cd C:\ProgramData\checkmarx\CxAnalytix\artifacts\Release\```
-
-
-
-TODO: Document how to build
-
-TODO: Document how to install
-
 HowTo: [Configure](Configure) the installed system.
 
 
-## HowTo: Start Development
-
-TODO: Document how to build
-
-HowTo: [Configure](Configure) the installed system.
-
-TODO: Document how to use in a development environment
 

@@ -5,6 +5,7 @@ An example XML configuration file is shown below.  The `configuration` element c
 - **[CxCredentials](CxCredentials)**: Credentials used when connecting the the web api.
 - **[CxAnalyticsService](CxAnalyticsService)**: Controls how the program executes.
 - **[CxLogOutput](CxLogOutput)**: Configuration for the Logging Output component.
+- **[CxMongoOutput](CxMongoOutput)**: Configuration for the MongoDB Output component.
 
 ```
 
@@ -15,13 +16,14 @@ An example XML configuration file is shown below.  The `configuration` element c
     <section name="CxConnection" type="CxAnalytix.Configuration.CxConnection, Configuration" />
     <section name="CxAnalyticsService" type="CxAnalytix.Configuration.CxAnalyticsService, Configuration" />
     <section name="CxLogOutput" type="CxAnalytix.Out.Log4NetOutput.LogOutputConfig, Log4NetOutput" />
+    <section name="CxMongoOutput" type="CxAnalytix.Out.MongoDBOutput.MongoOutConfig, MongoDBOutput" />
   </configSections>
 
   <!-- Common config parameters -->
   <CxConnection URL="http://localhost"
                 mnoURL="http://localhost:8080"
                 TimeoutSeconds="600" ValidateCertificates="true" />
-  <CxCredentials Username="foo" Password ="bar" Token="" />
+  <CxCredentials Username="foo" Password ="bar" />
   <CxAnalyticsService ConcurrentThreads="2" StateDataStoragePath=".\"
                       ProcessPeriodMinutes="120"
                       OutputFactoryClassPath="CxAnalytix.Out.Log4NetOutput.LoggerOutFactory, Log4NetOutput"
@@ -41,6 +43,14 @@ An example XML configuration file is shown below.  The `configuration` element c
     </PurgeSpecs>
   </CxLogOutput>
 
+  <CxMongoOutput ConnectionString="mongodb://localhost:27017/CxAnalytix">
+    <!-- This section is optional -->
+    <GeneratedShardKeys>
+      <!-- Each of these are optional -->
+      <Spec KeyName="pkey" CollectionName="SAST_Scan_Summary" FormatSpec="{ScanType}-{ScanFinished:yyyy-dddd}"  />
+      <Spec KeyName="pkey" CollectionName="SAST_Scan_Detail" FormatSpec="{ScanType}-{QueryGroup}-{ScanFinished:yyyy-dddd}" />
+    </GeneratedShardKeys>
+  </CxMongoOutput>
 
 </configuration>
 
