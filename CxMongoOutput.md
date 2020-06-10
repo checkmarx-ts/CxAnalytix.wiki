@@ -15,7 +15,7 @@ The `ConnectionString` attribute contains a valid MongoDB connection URI.  The e
 
 The `GeneratedShardKeys` is optional and can contain zero or more `Spec` elements that defines a calculated "shard" or "partition" key added to each record written to the collection with `CollectionName`.  The primary use-case for this is for cloud-based MongoDB API-compatible document stores that automatically scale storage allocation using a field defined in the root of the document.
 
-In the `Spec` element, the `KeyName` attribute is the name of the field added to the document written in the the collection defined by the `CollectionName` attribute.  The `FormatSpec` attribute contains a [format specifier](ShardKeyCookbook#format-specifier) that builds the shard key from fields in the record. The `NoHash` attribute is an optional boolean value that defaults to `false`.  
+In the `Spec` element, the `KeyName` attribute is the name of the field added to the document written in the the collection defined by the `CollectionName` attribute.  The `FormatSpec` attribute contains a [format specifier](ShardKeyCookbook#key-format-specifier) that builds the shard key from fields in the record. The `NoHash` attribute is an optional boolean value that defaults to `false`.  
 
 When the `NoHash` attribute is `false`, the shard key is composed and then written in the field as a Base-64 encoded SHA-256 hash. If set to `true`, the shard key value is written as the raw text created from the format spec.
 
