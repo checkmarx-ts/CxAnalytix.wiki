@@ -14,3 +14,10 @@ Each attribute can be configured as follows:
 |mnoURL| The URL for M&O if different from SAST.  If empty, the SAST URL will be used.
 |TimeoutSeconds|The number of seconds to wait before assuming a call to the REST API times out.|
 |ValidateCertificates| Set to true to perform SSL certificate validation.  Set to false to disable certificate validation.
+
+### Environment Variable Substitution
+Configuration values provided for this section can embed a reference to an environment variable by delimiting the name of the variable with `%`.  While this is typically a construct used on Windows, this applies to all platforms.  Example:
+
+```
+<CxConnection URL="%URL%" TimeoutSeconds="600" ValidateCertificates="true" />
+```
