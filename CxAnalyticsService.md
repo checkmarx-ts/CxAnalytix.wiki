@@ -56,3 +56,20 @@ Modify the remaining attributes based on your chosen output method.
 |ProjectInfoRecordName|Set to the name of the collection where Project Info records will be written.  |
 |PolicyViolationsRecordName|Set to the name of the collection where Policy Violation records will be written. |
 
+
+### Environment Variable Substitution
+Configuration values provided for this section can embed a reference to an environment variable by delimiting the name of the variable with `%`.  While this is typically a construct used on Windows, this applies to all platforms.  Example:
+
+```
+  <CxAnalyticsService ConcurrentThreads="2" StateDataStoragePath="%STATE_PATH%"
+                      ProcessPeriodMinutes="120"
+                      OutputFactoryClassPath="CxAnalytics.Out.Log4NetOutput.LoggerOutFactory, Log4NetOutput"
+                      SASTScanSummaryRecordName="RECORD_SAST_Scan_Summary"
+                      SASTScanDetailRecordName="RECORD_SAST_Scan_Detail"
+                      SCAScanSummaryRecordName="RECORD_SCA_Scan_Summary"
+                      SCAScanDetailRecordName="RECORD_SCA_Scan_Detail"
+                      ProjectInfoRecordName="RECORD_Project_Info"
+                      PolicyViolationsRecordName="RECORD_Policy_Violations"
+                      />
+```
+
