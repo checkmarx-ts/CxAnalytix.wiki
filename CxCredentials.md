@@ -12,3 +12,11 @@ Note that at the first run of the program, this element is encrypted.  To change
 | Username | The Checkmarx SAST username to use when authenticating with the Checkmarx API. |
 |Password| The password for the user account to use when authenticating with the Checkmarx API. If there are special characters in the password, they need to be encoded.  (e.g. `&` = `&amp;`)|
 |Token| Not currently supported.|
+
+
+### Environment Variable Substitution
+Configuration values provided for this section can embed a reference to an environment variable by delimiting the name of the variable with `%`.  While this is typically a construct used on Windows, this applies to all platforms.  Example:
+
+```
+<CxCredentials Username="%USER%" Password ="%PASSWORD%" Token="" />
+```
