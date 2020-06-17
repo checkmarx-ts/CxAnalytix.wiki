@@ -45,13 +45,25 @@ git clone https://github.com/checkmarx-ts/CxAnalytix.git c:\programdata\checkmar
 ```
 
 ### Build
-The code is on your machine, lets build it with the tools you installed previously.
+Once the code is on your machine, there are several options to build the solution.
+
+#### The Powershell Build Script
+At the root of the repository is the `build.ps1` Powershell script.  This is an ideal method of building if you are mainly interested in getting it running quickly.  Executing `build.ps1` will place the output artifacts under `.\artifacts`.  If the .Net Core SDK is not installed on the machine, it will attempt to build using Docker.  
+
+Please see the [build script](build-script) documentation for requirements and advanced build options.
+
+#### Installed .Net Core Build
+To build it with the .NEt core tools you installed previously, use these commands:
 
 ```
 md -force c:\programdata\checkmarx\CxAnalytix\artifacts\Release
 dotnet restore c:\programdata\checkmarx\CxAnalytix\CxAnalytix.sln
 dotnet publish c:\programdata\checkmarx\CxAnalytix\CxAnalytix.sln -o "c:\programdata\checkmarx\CxAnalytix\artifacts\Release" -c "Release"
 ```
+
+#### Visual Studio Build
+Open the `CxAnalytix.sln` solution in Microsoft Visual Studio (not VSCode) and build the solution.  This will also allow interactive debugging if desired.  This will not produce an output suitable for packaging and distribution.
+
 
 ### Configure
 Configuration is required before execution. At a minimum, replace the default values for your 
