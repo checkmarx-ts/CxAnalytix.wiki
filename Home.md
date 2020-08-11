@@ -67,7 +67,7 @@ Open the `CxAnalytix.sln` solution in Microsoft Visual Studio (not VSCode) and b
 
 ### Configure
 Configuration is required before execution. At a minimum, replace the default values for your 
-1. URL 
+1. Checkmarx URL, including protocol e.g. ```http://localhost```
 1. username 
 1. password 
 
