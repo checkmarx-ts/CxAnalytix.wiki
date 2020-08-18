@@ -23,7 +23,7 @@ An example XML configuration file is shown below.  The `configuration` element c
   <CxConnection URL="http://localhost"
                 mnoURL="http://localhost:8080"
                 TimeoutSeconds="600" ValidateCertificates="true" />
-  <CxCredentials Username="foo" Password ="bar" />
+  <CxCredentials Username="foo" Password ="bar" Token="" />
   <CxAnalyticsService ConcurrentThreads="2" StateDataStoragePath=".\"
                       ProcessPeriodMinutes="120"
                       OutputFactoryClassPath="CxAnalytix.Out.Log4NetOutput.LoggerOutFactory, Log4NetOutput"
