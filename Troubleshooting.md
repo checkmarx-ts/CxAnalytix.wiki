@@ -13,3 +13,14 @@ Unhandled Exception: System.TypeInitializationException: The type initializer fo
 Try setting your current directory to the same directory as the CxAnalytixCLI.dll e.g.
 
 ```cd C:\ProgramData\checkmarx\CxAnalytix\artifacts\Release\```
+
+
+## Trace Network I/O
+
+All network I/O can be captured by adding a logger to the log4net configuration with the following lines:
+
+```
+<logger name="CxRestClient.IO">
+    <level value="TRACE_NETWORK" />
+</logger>
+```
