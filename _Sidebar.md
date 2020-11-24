@@ -1,5 +1,9 @@
 [Home](Home)
 
+[Field Specification](SPEC.md)
+
+[Deployment Planning](deployment/Home.md)
+
 [Installing](Installation)
 
 [Configuring](Configure)

@@ -4,7 +4,7 @@ The record definitions are showing the possible fields provided in a data record
 by the source data.  (e.g. OSA records or OSA related fields would not be included in a record output if a project was not being scanned
 using OSA.)
 
-
+# Vulnerability Data Records
 
 ## SAST Scan Summary Fields
 
@@ -179,6 +179,162 @@ violation record.*
 * ViolationStatus
 
 
+# Audit Data Records
+
+## CxDB.accesscontrol.AuditTrail
+
+*This record is only populated on versions 9.x+*
+
+* Details
+* Id
+* OriginIpAddress
+* TimeStamp
+* Type
+* UserId
+* UserName
 
 
+## CxActivity.dbo.AuditTrail
 
+*This record is deprecated on versions 9.x+*
+
+* Action
+* EndTime
+* EntityId
+* EntityType
+* Origin
+* Remarks
+* StartTime
+* Success
+* UserName
+
+## CxActivity.dbo.Audit_DataRetention
+
+* DataRetentionRequestId
+* DeletedScanId
+* Id
+* InititiatorName
+* TimeStamp
+
+## CxActivity.dbo.Audit_Logins
+
+* Client
+* ErrorMessage
+* Event
+* Id
+* IsSuccessfull
+* OwnerId
+* TimeStamp
+
+## CxActivity.dbo.Audit_Presets
+
+* Event
+* Id
+* IsSuccessfull
+* OwnerId
+* OwnerName
+* OwnerType
+* PresetId
+* PresetName
+* TimeStamp
+
+## CxActivity.dbo.Audit_Projects
+
+* Client
+* Event
+* Id
+* OwnerId
+* OwnerName
+* ProjectId
+* ProjectName
+* TimeStamp
+
+## CxActivity.dbo.Audit_Queries
+
+* Comments
+* CurrentUserName
+* Cwe
+* CxDescriptionID
+* DraftSource
+* EngineMetadata
+* Event
+* Id
+* IsCheckOut
+* IsCompiled
+* IsDeprecated
+* IsEncrypted
+* IsExecutable
+* IsSuccessfull
+* Name
+* OwnerId
+* OwnerName
+* OwnerType
+* PackageId
+* QueryId
+* Severity
+* Source
+* TimeStamp
+* UpdateTime
+* Version
+
+## CxActivity.dbo.Audit_QueriesActions
+
+* Comment
+* Event
+* Id
+* IsSuccessfull
+* OwnerId
+* OwnerName
+* OwnerType
+* TimeStamp
+
+## CxActivity.dbo.Audit_Reports
+
+* Id
+* OwnerId
+* OwnerName
+* ReportType
+* ReportTypeID
+* ScanID
+* TimeStamp
+
+## CxActivity.dbo.Audit_ScanRequests
+
+* Event
+* EventInitiatorUserId
+* EventInitiatorUserName
+* Id
+* IsSuccessfull
+* ProjectId
+* ProjectName
+* ScanID
+* ScanOwnerName
+* ScanRequestId
+* TimeStamp
+
+
+## CxActivity.dbo.Audit_Scans
+
+* Client
+* Event
+* Id
+* IsSuccessfull
+* OwnerId
+* OwnerName
+* ProjectId
+* ProjectName
+* ScanID
+* TimeStamp
+* UpdateType
+
+## CxActivity.dbo.Audit_Users
+
+* Comment
+* Event
+* Id
+* IsSuccessfull
+* OwnerId
+* OwnerName
+* TimeStamp
+* UserId
+* UserName
