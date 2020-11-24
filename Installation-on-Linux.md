@@ -2,11 +2,17 @@
 
 ## On RedHat Derivatives
 
+```
 sudo yum update
-sudo yum install dotnet-sdk-3.1
+sudo yum install dotnet-runtime-3.1
+```
 
 ## On Debian Derivatives
-*TODO*
+
+```
+sudo apt update
+sudo apt install dotnet-runtime-3.1
+```
 
 # Command Line Installation
 

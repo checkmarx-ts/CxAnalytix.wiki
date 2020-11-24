@@ -28,9 +28,7 @@ Currently a running binary is obtained from a build.  At some point in the futur
 The dotnetcore runtime, sdk are required to build and run CxAnalytix. Git is required to checkout the latest code to build.
 
 ```
-choco install dotnetcore-runtime.install --version=2.1.15
-choco install dotnetcore-sdk
-choco install git
+choco install git dotnetcore-runtime dotnetcore-sdk
 ```
 
 Note: you may need to reboot at this point.

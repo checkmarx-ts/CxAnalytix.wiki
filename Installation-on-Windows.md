@@ -1,8 +1,8 @@
 # Installing .Net Core
 
-.Net Core Runtime 2.1 is required to execute CxAnalytix. Install using Chocolately:
+.Net Core Runtime 3.1 is required to execute CxAnalytix. Install using Chocolately:
 
-`choco install dotnetcore-runtime.install --version=2.1.15`
+`choco install dotnetcore-runtime.install`
 
 # Command Line Installation
 

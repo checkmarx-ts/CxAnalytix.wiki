@@ -2,7 +2,7 @@
 
 [Field Specification](SPEC.md)
 
-[Deployment Planning](deployment/Home.md)
+[Deployment Guide](deployment/Home.md)
 
 [Installing](Installation)
 
