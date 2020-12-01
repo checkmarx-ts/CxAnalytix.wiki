@@ -16,11 +16,16 @@ The audit data export capability, as it is currently implemented, will be limite
 
 ## Splunk Deployment Diagram
 
+Figure 2 shows a typical deployment of CxAnalytix with the Splunk Universal Forwarder.  In this deployment, the Universal Forwarder is configured to read the CxAnalytix log output and forward the data to a remote Splunk instance.  The [vulnerability data log locations](../configuration/Configure-Log4Net) are configured in the Log4Net configuration, which will help with the [configuration of the Splunk Universal Forwarder](../Splunk) to send vulnerability data to Splunk.
+
 ![Splunk Connections](SPLUNK-connections.png "Splunk Connections")
 <figcaption>Figure 2: Splunk Connection Diagram</figcaption>
 
 
 
 ## MongoDB Deployment Diagram
+
+Figure 3 shows a typical deployment of CxAnalytix configured to write vulnerability data to a MongoDB database.  The credentials are typically included in the [MongoDB connection URL configuration](../configuration/CxMongoOutput).
+
 ![MongoDB Connections](MONGO-connections.png "MongoDB Connections")
 <figcaption>Figure 3: MongoDB Connection Diagram</figcaption>
