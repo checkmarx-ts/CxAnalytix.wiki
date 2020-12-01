@@ -1,0 +1,26 @@
+# Deployment Connections
+
+
+
+## SAST Connections Diagram
+
+Figure 1 shows the connection diagram for a CxAnalytix deployment.  Where connections to REST APIs are indicated, the transport mechanism is HTTP/s over any port specified by the URL.  Where connections to the SQL database are indicated, the connection is a regular socket using SQL server's wire protocol.
+
+**It is not recommended that the SQL server connection be exposed to the public internet.** The SQL connection exists to support the audit log export capability and is not required to run CxAnalytix.
+
+The audit data export capability, as it is currently implemented, will be limited to use by deployments of CxAnalytix that are on the same subnet as the SQL server DB.  Checkmarx hosted instances of CxSAST will not be compatible with the audit data export feature of CxAnalytix.
+
+![SAST Connections](SAST-connections.png "CxSAST Connections")
+<figcaption>Figure 1: SAST Connection Diagram</figcaption>
+
+
+## Splunk Deployment Diagram
+
+![Splunk Connections](SPLUNK-connections.png "Splunk Connections")
+<figcaption>Figure 2: Splunk Connection Diagram</figcaption>
+
+
+
+## MongoDB Deployment Diagram
+![MongoDB Connections](MONGO-connections.png "MongoDB Connections")
+<figcaption>Figure 3: MongoDB Connection Diagram</figcaption>
