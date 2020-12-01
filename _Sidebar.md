@@ -4,7 +4,7 @@
 
 [Deployment Guide](deployment/Home)
 
-[Installing](Installation)
+[Installing](installation/Home)
 
 [Configuring](configuration/Home)
 
