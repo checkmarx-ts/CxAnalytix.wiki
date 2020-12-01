@@ -2,13 +2,15 @@
 
 [Field Specification](SPEC.md)
 
-[Deployment Guide](deployment/Home.md)
+[Deployment Guide](deployment/Home)
 
 [Installing](Installation)
 
-[Configuring](Configure)
+[Configuring](configuration/Home)
 
 [Troubleshooting](Troubleshooting)
+
+[Developers](development/Home)
 
 **Platform Integrations**
 
