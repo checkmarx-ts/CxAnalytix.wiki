@@ -8,6 +8,6 @@
 
 Please view the [connection diagram documentation](Connections) for details about required network connections.
 
-## Maintenance Considerations
+## Operational Considerations
 
 * TODO

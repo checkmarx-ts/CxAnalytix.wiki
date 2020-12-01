@@ -1,8 +1,13 @@
 # Installing .Net Core
 
-.Net Core Runtime 3.1 is required to execute CxAnalytix. Install using Chocolately:
+It is possible to [download](https://dotnet.microsoft.com/download/dotnet-core/3.1) the installer for the .Net Core runtime, or use [the Chocolatey package manager](https://chocolatey.org/install) to perform the install:
 
-`choco install dotnetcore-runtime.install`
+```
+choco install dotnetcore-runtime
+```
+
+Note: you may need to reboot after the install.
+
 
 # Command Line Installation
 
@@ -19,5 +24,5 @@ The service can be started or stopped from the service control manager.  The ser
 
 ### *Before execution can be successful, you must configure the installed application.*
 
-Click [here](Configure) for configuration documentation.
+Click [here](../configuration/Home) for configuration documentation.
 

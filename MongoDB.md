@@ -13,7 +13,7 @@ The mode of storage in CxAnalytix is intended more as a historical data store th
 
 ## Configuration
 
-If you have already followed the instructions for configuruing the [app.config](Configure-App.Config) file, you can jump directly to the [MongoDB output configuration](CxMongoOutput) instructions. 
+If you have already followed the instructions for configuruing the [app.config](configuration/Configure-App.Config) file, you can jump directly to the [MongoDB output configuration](configuration/CxMongoOutput) instructions. 
 
 If you are intended to store a lot of historical data for analysis, it may be a good idea to review the [Shard Key Cookbook](ShardKeyCookbook).  You are, of course, free to Bring Your Own Indexing but there may be some information in the cookbook that will help you choose a shard key with a cardinality appropriate for your scan volume.  
 

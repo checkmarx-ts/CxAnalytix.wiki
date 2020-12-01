@@ -16,7 +16,7 @@ Combining several fields to form a composite key can often achieve sufficient ca
 
 ## Generated Shard/Partition Keys
 
-The [MongoDB configuration](CxMongoOutput) has the ability to optionally specify a calculated shard key to add to each record written to a collection.  This is primarily for use with cloud-based document storage systems that dynamically expand the storage based on a value at the root of the document.  It can be used as a generic method for automating the calculation of shard affinity if desired, but MongoDB's shard indexing capability is more flexible than using this option.
+The [MongoDB configuration](configuration/CxMongoOutput) has the ability to optionally specify a calculated shard key to add to each record written to a collection.  This is primarily for use with cloud-based document storage systems that dynamically expand the storage based on a value at the root of the document.  It can be used as a generic method for automating the calculation of shard affinity if desired, but MongoDB's shard indexing capability is more flexible than using this option.
 
 Each record has different fields and cardinality considerations.
 

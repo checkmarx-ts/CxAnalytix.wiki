@@ -1,20 +1,8 @@
 # Installing .Net Core
 
-## On RedHat Derivatives
+Microsoft provides [detailed documentation](https://docs.microsoft.com/en-us/dotnet/core/install/linux) explaining how to install the .Net Core runtime on various Linux platforms.  If you are not planning on doing any development with the CxAnalytix code, installing the SDK is not required.
 
-```
-sudo yum update
-sudo yum install dotnet-runtime-3.1
-```
-
-## On Debian Derivatives
-
-```
-sudo apt update
-sudo apt install dotnet-runtime-3.1
-```
-
-# Command Line Installation
+# CxAnalytix CLI Installation
 
 Due to Linux not requiring a file extension to indicate `dotnet` is executable, the name of the configuration file is a bit different.  Use the following command to make a symbolic link to the `dotnet.exe.config` file:
 
@@ -24,9 +12,9 @@ Execution of the command line can be performed with the following command:
 
 `dotnet CxAnalytixCLI.dll`
 
-# Daemon Installation
+# CxAnalytix Daemon Installation
 
-## On RedHat Derivatives
+There is not a platform-specific installer for CxAnalytix at the time this documentation was written.  The following steps can be used to install the CxAnalytix Daemon on a Linux system that uses systemd.
 
 *Perform the following steps as `root`*
 
@@ -52,9 +40,7 @@ Execution of the command line can be performed with the following command:
     4. `CxLogOutput` for:
         1. Point it to `/var/log/cxanalytix` so that old log files can be periodically purged
 
-14. Copy `cxanalytix.service` to `/etc/systemd/system/`
+14. Copy the file `cxanalytix.service` to `/etc/systemd/system/`
 15. Enable the daemon by executing: `systemctl enable cxanalytix`
 16. Start the daemon by executing: `systemctl start cxanalytix`
 
-## On Debian Derivatives
-*TODO*
