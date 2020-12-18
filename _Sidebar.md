@@ -6,7 +6,7 @@
 
 [Installing](installation/Home)
 
-[Configuring](configuration/Home)
+[Configuring](configure-Home)
 
 [Troubleshooting](Troubleshooting)
 
