@@ -3,7 +3,7 @@ An example XML configuration file is shown below.  The `configuration` element c
 - **`configSections`**: This is a .Net internal configuration that should not be modified.
 - **[CxConnection](Configure-CxConnection)**: The server connection configuration.
 - **[CxCredentials](Configure-CxCredentials)**: Credentials used when connecting the the web api.
-- **[CxAnalyticsService](Configure-CxAnalytixService)**: Controls how the program executes.
+- **[CxAnalytixService](Configure-CxAnalytixService)**: Controls how the program executes.
 - **[CxLogOutput](Configure-CxLogOutput)**: Configuration for the Logging Output component.
 - **[CxMongoOutput](Configure-CxMongoOutput)**: Configuration for the MongoDB Output component.
 - **[CxDB](Configure-CxDB)**: Configuration for the CxSAST audit database connection.
@@ -31,7 +31,7 @@ An example XML configuration file is shown below.  The `configuration` element c
                 mnoURL="http://localhost:8080"
                 TimeoutSeconds="600" ValidateCertificates="true" />
   <CxCredentials Username="foo" Password ="bar" />
-  <CxAnalyticsService ConcurrentThreads="2" StateDataStoragePath=".\"
+  <CxAnalytixService ConcurrentThreads="2" StateDataStoragePath=".\"
                       ProcessPeriodMinutes="120"
                       OutputFactoryClassPath="CxAnalytix.Out.Log4NetOutput.LoggerOutFactory, Log4NetOutput"
                       SASTScanSummaryRecordName="RECORD_SAST_Scan_Summary"
