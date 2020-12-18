@@ -6,7 +6,7 @@
 
 ## Network Connections
 
-Please view the [connection diagram documentation](Connections) for details about required network connections.
+Please view the [connection diagram documentation](Deployment-Connections) for details about required network connections.
 
 ## Operational Considerations
 

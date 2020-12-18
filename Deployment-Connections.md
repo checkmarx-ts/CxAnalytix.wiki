@@ -10,15 +10,15 @@ Figure 1 shows the connection diagram for a CxAnalytix deployment.  Where connec
 
 The audit data export capability, as it is currently implemented, will be limited to use by deployments of CxAnalytix that are on the same subnet as the SQL server DB.  Checkmarx hosted instances of CxSAST will not be compatible with the audit data export feature of CxAnalytix.
 
-![SAST Connections](SAST-connections.png "CxSAST Connections")
+![SAST Connections](Deployment-SAST-connections.png "CxSAST Connections")
 <figcaption>Figure 1: SAST Connection Diagram</figcaption>
 
 
 ## Splunk Deployment Diagram
 
-Figure 2 shows a typical deployment of CxAnalytix with the Splunk Universal Forwarder.  In this deployment, the Universal Forwarder is configured to read the CxAnalytix log output and forward the data to a remote Splunk instance.  The [vulnerability data log locations](Configure-Log4Net) are configured in the Log4Net configuration, which will help with the [configuration of the Splunk Universal Forwarder](../Splunk) to send vulnerability data to Splunk.
+Figure 2 shows a typical deployment of CxAnalytix with the Splunk Universal Forwarder.  In this deployment, the Universal Forwarder is configured to read the CxAnalytix log output and forward the data to a remote Splunk instance.  The [vulnerability data log locations](Configure-Log4Net) are configured in the Log4Net configuration, which will help with the [configuration of the Splunk Universal Forwarder](Splunk) to send vulnerability data to Splunk.
 
-![Splunk Connections](SPLUNK-connections.png "Splunk Connections")
+![Splunk Connections](Deployment-SPLUNK-connections.png "Splunk Connections")
 <figcaption>Figure 2: Splunk Connection Diagram</figcaption>
 
 
@@ -27,5 +27,5 @@ Figure 2 shows a typical deployment of CxAnalytix with the Splunk Universal Forw
 
 Figure 3 shows a typical deployment of CxAnalytix configured to write vulnerability data to a MongoDB database.  The credentials are typically included in the [MongoDB connection URL configuration](Configure-CxMongoOutput).
 
-![MongoDB Connections](MONGO-connections.png "MongoDB Connections")
+![MongoDB Connections](Deployment-MONGO-connections.png "MongoDB Connections")
 <figcaption>Figure 3: MongoDB Connection Diagram</figcaption>

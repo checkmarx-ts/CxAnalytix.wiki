@@ -1,16 +1,16 @@
 [Home](Home)
 
-[Data Field Specification](SPEC.md)
+[Data Field Specification](SPEC)
 
-[Deployment Guide](deployment/Home)
+[Deployment Guide](Deployment-Home)
 
-[Installing](installation/Home)
+[Installing](Installation-Home)
 
 [Configuring](Configure-Home)
 
 [Troubleshooting](Troubleshooting)
 
-[Developers](development/Home)
+[Developers](Development-Home)
 
 **Platform Integrations**
 

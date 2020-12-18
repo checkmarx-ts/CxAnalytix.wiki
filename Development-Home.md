@@ -12,7 +12,7 @@ Developers can use an IDE such as VSCode or Visual Studio 2019 to perform develo
 
 At the root of the repository is the `build.ps1` Powershell script.  This is an ideal method of building if you are mainly interested in getting it running quickly.  Executing `build.ps1` will place the output artifacts under `.\artifacts`.  If the .Net Core SDK is not installed on the machine, it will attempt to build using Docker.  
 
-Please see the [build script](The-Build-Script) documentation for requirements and advanced build options.
+Please see the [build script](Development-The-Build-Script) documentation for requirements and advanced build options.
 
 
 ## Installing the .Net Core SDK
