@@ -1,14 +1,14 @@
 An example XML configuration file is shown below.  The `configuration` element contains sub-elements that contain the configuration attributes.  These sections are described below:
 
 - **`configSections`**: This is a .Net internal configuration that should not be modified.
-- **[CxConnection](CxConnection)**: The server connection configuration.
-- **[CxCredentials](CxCredentials)**: Credentials used when connecting the the web api.
-- **[CxAnalyticsService](CxAnalyticsService)**: Controls how the program executes.
-- **[CxLogOutput](CxLogOutput)**: Configuration for the Logging Output component.
-- **[CxMongoOutput](CxMongoOutput)**: Configuration for the MongoDB Output component.
-- **[CxDB](CxDB)**: Configuration for the CxSAST audit database connection.
-- **[CxAuditTrailRecords](CxAuditTrailRecords)**: The audit trail record name mapping for logger definitions or Mongo collections.
-- **[CxAuditTrailSupressions](CxAuditTrailSupressions)**: Configuration to suppress crawling of selected audit records.
+- **[CxConnection](Configure-CxConnection)**: The server connection configuration.
+- **[CxCredentials](Configure-CxCredentials)**: Credentials used when connecting the the web api.
+- **[CxAnalyticsService](Configure-CxAnalyticsService)**: Controls how the program executes.
+- **[CxLogOutput](Configure-CxLogOutput)**: Configuration for the Logging Output component.
+- **[CxMongoOutput](Configure-CxMongoOutput)**: Configuration for the MongoDB Output component.
+- **[CxDB](Configure-CxDB)**: Configuration for the CxSAST audit database connection.
+- **[CxAuditTrailRecords](Configure-CxAuditTrailRecords)**: The audit trail record name mapping for logger definitions or Mongo collections.
+- **[CxAuditTrailSupressions](Configure-CxAuditTrailSupressions)**: Configuration to suppress crawling of selected audit records.
 
 ```
 
