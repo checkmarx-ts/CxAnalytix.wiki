@@ -36,10 +36,10 @@ Configuration is required before execution. At a minimum, replace the default va
 
 Configure your environment settings in ```dotnet.exe.config```.
 
-See [the configuration guide](configuration/Home.md) for in-depth configuration documentation.
+See [the configuration guide](./configuration/Home) for in-depth configuration documentation.
 
 ## Run the CLI
-The CLI will extract vulnerability data from all scans in your Checkmarx instance. While this is a read-only operation, it does consume some resources on the server as the scans are crawled.  Performing the first crawl on a production system could cause performance degradation in some cases.  It is better to avoid doing this in production without testing first.  If you have no system other than a production system, use a [single thread](configuration/CxAnalytixService) to perform scan crawls.  
+The CLI will extract vulnerability data from all scans in your Checkmarx instance. While this is a read-only operation, it does consume some resources on the server as the scans are crawled.  Performing the first crawl on a production system could cause performance degradation in some cases.  It is better to avoid doing this in production without testing first.  If you have no system other than a production system, use a [single thread](./configuration/CxAnalytixService) to perform scan crawls.  
 
 Execute the CLI to perform a crawl with the following command:
 
