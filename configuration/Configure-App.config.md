@@ -1,11 +1,14 @@
 An example XML configuration file is shown below.  The `configuration` element contains sub-elements that contain the configuration attributes.  These sections are described below:
 
-- **`configSection`**: This is a .Net internal configuration that should not be modified.
+- **`configSections`**: This is a .Net internal configuration that should not be modified.
 - **[CxConnection](CxConnection)**: The server connection configuration.
 - **[CxCredentials](CxCredentials)**: Credentials used when connecting the the web api.
 - **[CxAnalyticsService](CxAnalyticsService)**: Controls how the program executes.
 - **[CxLogOutput](CxLogOutput)**: Configuration for the Logging Output component.
 - **[CxMongoOutput](CxMongoOutput)**: Configuration for the MongoDB Output component.
+- **[CxDB](CxDB)**: Configuration for the CxSAST audit database connection.
+- **[CxAuditTrailRecords](CxAuditTrailRecords)**: The audit trail record name mapping for logger definitions or Mongo collections.
+- **[CxAuditTrailSupressions](CxAuditTrailSupressions)**: Configuration to suppress crawling of selected audit records.
 
 ```
 
@@ -17,13 +20,17 @@ An example XML configuration file is shown below.  The `configuration` element c
     <section name="CxAnalyticsService" type="CxAnalytix.Configuration.CxAnalyticsService, Configuration" />
     <section name="CxLogOutput" type="CxAnalytix.Out.Log4NetOutput.LogOutputConfig, Log4NetOutput" />
     <section name="CxMongoOutput" type="CxAnalytix.Out.MongoDBOutput.MongoOutConfig, MongoDBOutput" />
+    <section name="CxMongoConnection" type="CxAnalytix.Out.MongoDBOutput.MongoConnectionConfig, MongoDBOutput" />
+    <section name="CxDB" type="CxAnalytix.CxAuditTrails.DB.Config.CxAuditDBConnection, CxAuditTrailsDB"/>
+    <section name="CxAuditTrailSupressions" type="CxAnalytix.AuditTrails.Crawler.Config.CxAuditTrailSupressions, CxAuditTrailsCrawler"/>
+    <section name="CxAuditTrailRecords" type="CxAnalytix.AuditTrails.Crawler.Config.CxAuditTrailRecordNameMap, CxAuditTrailsCrawler"/>
   </configSections>
 
   <!-- Common config parameters -->
   <CxConnection URL="http://localhost"
                 mnoURL="http://localhost:8080"
                 TimeoutSeconds="600" ValidateCertificates="true" />
-  <CxCredentials Username="foo" Password ="bar" Token="" />
+  <CxCredentials Username="foo" Password ="bar" />
   <CxAnalyticsService ConcurrentThreads="2" StateDataStoragePath=".\"
                       ProcessPeriodMinutes="120"
                       OutputFactoryClassPath="CxAnalytix.Out.Log4NetOutput.LoggerOutFactory, Log4NetOutput"
@@ -43,7 +50,9 @@ An example XML configuration file is shown below.  The `configuration` element c
     </PurgeSpecs>
   </CxLogOutput>
 
-  <CxMongoOutput ConnectionString="mongodb://localhost:27017/CxAnalytix">
+  <CxMongoConnection ConnectionString="mongodb://%COMPUTERNAME%:27017/<your DB name goes here>" />
+
+  <CxMongoOutput>
     <!-- This section is optional -->
     <GeneratedShardKeys>
       <!-- Each of these are optional -->
@@ -51,6 +60,41 @@ An example XML configuration file is shown below.  The `configuration` element c
       <Spec KeyName="pkey" CollectionName="SAST_Scan_Detail" FormatSpec="{ScanType}-{QueryGroup}-{ScanFinished:yyyy-dddd}" />
     </GeneratedShardKeys>
   </CxMongoOutput>
+
+
+  <CxDB ConnectionString="server=127.0.0.1\SQLEXPRESS,1433;User Id=foo;Password=bar" />
+
+  <CxAuditTrailRecords
+    CxDB.accesscontrol.AuditTrail="RECORD_CxDBaccesscontrolAuditTrail"
+    CxActivity.dbo.AuditTrail="RECORD_CxActivitydboAuditTrail"
+    CxActivity.dbo.Audit_DataRetention="RECORD_CxActivitydboAuditDataRetention"
+    CxActivity.dbo.Audit_Logins="RECORD_CxActivitydboAuditLogins"
+    CxActivity.dbo.Audit_Presets="RECORD_CxActivitydboAuditPresets"
+    CxActivity.dbo.Audit_Projects="RECORD_CxActivitydboAuditProjects"
+    CxActivity.dbo.Audit_Queries="RECORD_CxActivitydboAuditQueries"
+    CxActivity.dbo.Audit_QueriesActions="RECORD_CxActivitydboAuditQueriesActions"
+    CxActivity.dbo.Audit_Reports="RECORD_CxActivitydboAuditReports"
+    CxActivity.dbo.Audit_ScanRequests="RECORD_CxActivitydboAuditScanRequests"
+    CxActivity.dbo.Audit_Scans="RECORD_CxActivitydboAuditScans"
+    CxActivity.dbo.Audit_Users="RECORD_CxActivitydboAuditUsers"
+    />
+
+
+  <CxAuditTrailSupressions
+    CxDB.accesscontrol.AuditTrail="false"
+    CxActivity.dbo.AuditTrail="false"
+    CxActivity.dbo.Audit_DataRetention="false"
+    CxActivity.dbo.Audit_Logins="false"
+    CxActivity.dbo.Audit_Presets="false"
+    CxActivity.dbo.Audit_Projects="false"
+    CxActivity.dbo.Audit_Queries="false"
+    CxActivity.dbo.Audit_QueriesActions="false"
+    CxActivity.dbo.Audit_Reports="false"
+    CxActivity.dbo.Audit_ScanRequests="false"
+    CxActivity.dbo.Audit_Scans="false"
+    CxActivity.dbo.Audit_Users="false"
+    />
+
 
 </configuration>
 

@@ -5,7 +5,7 @@ The application uses XML files ending in `.config` to configure the application 
 - **dotnet.exe.config**: Used by the CxAnalytixCLI and CxAnalytixDaemon executables.
 - **CxAnalytixService.exe.config**: Used by the CxAnalytix Windows service.
 
-The content for both of these files is identical.  Click [here](Configure-App.config) for instructions for XML application configuration.
+The content for both of these files is identical.  The [CxAnalytix application configuration](Configure-App.config) instructions give detailed information about the XML application configuration files.
 
 # Log4Net Configuration
 
@@ -17,4 +17,4 @@ There are 3 files available for configuring Log4Net that are located in the same
 - **CxAnalytixDaemon.log4net:** Used by the CxAnalytixDaemon executable (Linux platform)
 - **CxAnalytixService.exe.config:** Used by the CxAnalytixService executable (Windows platform)
 
-Click [here](Configure-Log4Net) for instructions about configuring Log4Net.
+The [CxAnalytix Log4Net configuration ](Configure-Log4Net) instructions explain how to configure the logging output appropriate for your deployment.

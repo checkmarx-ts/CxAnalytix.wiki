@@ -1,5 +1,7 @@
-### Connection Configuration
+# CxSAST Server Connection Configuration
 
+
+### CxConnection
 An example connection configuration element is shown below:
 
 ```

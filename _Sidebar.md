@@ -1,6 +1,6 @@
 [Home](Home)
 
-[Field Specification](SPEC.md)
+[Data Field Specification](SPEC.md)
 
 [Deployment Guide](deployment/Home)
 

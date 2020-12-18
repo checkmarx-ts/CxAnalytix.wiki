@@ -1,5 +1,7 @@
 # MongoDB Connection Configuration
 
+
+### CxMongoConnection
 This configuration element has only one attribute named `ConnectionString`.  This is a connection string using the [MongoDB URI Format](https://docs.mongodb.com/manual/reference/connection-string/).  
 
 Note that at the first run of the program, this element is encrypted on platforms that support configuration section encryption.
