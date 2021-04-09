@@ -107,9 +107,49 @@ A more general method may be to use the compound identifier for tracking vulnera
 
 This depends on how your organization defines the criteria for a "resolved vulnerability".
 
-The easy answer is to find the earliest scan for the `ProjectId` where the vulnerability is no longer reported and occurs after the scan where it was first observed.  If the latest scan for the same `ProjectId` is the same scan *or* the vulnerability is not in the latest scan, the vulnerability was resolved as of the date of the earliest scan where it was no longer reported.
+First, some variable definitions:
+* Let <em><b>V<sub>T</sub></b></em> be the vulnerability that is tracked across multiple scans using the chosen composite identifier.
+* Let <em><b>&#x1D54A;</b></em> be the set of scans having the same `ProjectId` field value where at least one scan reports <em><b>V<sub>T</sub></b></em>.
+* Let the subset
+<em><b>&#x1D54A;<sub>found</sub></b></em> be the subset of scans where <em><b>V<sub>T</sub></b></em> is reported
+such that <em><b>&#x1D54A;<sub>found</sub></b></em> = {<em><b>&#x1D54A;</b></em> | <em><b>V<sub>T</sub></b></em> is reported} 
+and <em><b>&#x1D54A;<sub>found</sub></b></em> &#x2286; <em><b>&#x1D54A;</b></em>.
 
-The difficult answer is that you have to decide how to handle the case where the vulnerability is re-introduced and has again been resolved or is currently outstanding.  While it may be rare, it is possible that vulnerabilities reappear after prior scans did not include the vulnerability.  This exercise would require some computation to determine the timeline for an individual vulnerability.
+Finding the date <em><b>V<sub>T</sub></b></em> first appeared means finding
+scan <em><b>S<sub>found</sub></b></em> &#x2208; <em><b>&#x1D54A;<sub>found</sub></b></em>
+with the earliest value for `ScanFinished`.
+
+### The Easy Answer
+
+Given the subset of scans where <em><b>V<sub>T</sub></b></em> is not reported 
+<em><b>&#x1D54A;<sub>fixed</sub></b></em> = {<em><b>&#x1D54A;</b></em> | not reporting <em><b>V<sub>T</sub></b></em>} 
+we know that if <em><b>&#x1D54A;<sub>fixed</sub></b></em> == <em><b>&#x2205;</b></em> (empty set) that the vulnerability is still 
+outstanding.  
+
+If the most recent scan <em><b>S<sub>latest</sub></b></em> &#x2208; <em><b>&#x1D54A;</b></em> is also in <em><b>&#x1D54A;<sub>fixed</sub></b></em>
+(<em><b>S<sub>latest</sub></b></em> &#x2208; <em><b>&#x1D54A;<sub>fixed</sub></b></em>), then we can find the scan
+<em><b>S<sub>fixed</sub></b></em> &#x2208; <em><b>&#x1D54A;<sub>fixed</sub></b></em> with the earliest `ScanFinished` date to find the date
+the vulnerability was remediated.
+
+### The Hard Answer
+
+Note that it is possible for <em><b>V<sub>T</sub></b></em> to be re-introduced to the code; while it may be rare, the result is that there are potentially multiple resolution dates. If <em><b>S<sub>latest</sub></b></em> &#x2209; <em><b>&#x1D54A;<sub>fixed</sub></b></em>, it can be assumed that the vulnerability was re-introduced and is still outstanding. 
+
+The detection method presented above will technically work for all cases at the expense of the accuracy of dates related to appearance and resolution.  Your organization can decide how they would like to approach analysis for this case.  If there is a need to find a more exact date of resolution, more advanced logic is needed.
+
+For a basic method of dealing with vulnerability reappearance, the `ScanFinished` date for <em><b>S<sub>found</sub></b></em> may still be considered the date <em><b>V<sub>T</sub></b></em> first appeared for most tracking purposes. It must still hold that <em><b>S<sub>latest</sub></b></em> &#x2208; <em><b>&#x1D54A;<sub>fixed</sub></b></em> to indicate the vulnerability has been resolved.
+
+Using the scan <em><b>S<sub>most-recent-found</sub></b></em> &#x2208; <em><b>&#x1D54A;<sub>found</sub></b></em> where the `ScanFinished` value is the most recent is the date where the search for the latest fix date can begin.
+
+Find the scan where <em><b>V<sub>T</sub></b></em> was most recently fixed 
+<em><b>S<sub>most-recent-fixed</sub></b></em> &#x2208; <em><b>&#x1D54A;<sub>fixed</sub></b></em>
+by selecting <em><b>S<sub>most-recent-fixed</sub></b></em> with a `ScanFinished` value greater than that of 
+the `ScanFinished` value of <em><b>S<sub>most-recent-found</sub></b></em> 
+*and* the earliest value for all scans
+<em><b>S</b></em> &#x2208; <em><b>&#x1D54A;<sub>fixed</sub></b></em>.
+The `ScanFinished` value for <em><b>S<sub>most-recent-fixed</sub></b></em> is the latest date on which
+<em><b>V<sub>T</sub></b></em> was resolved.
+
 
 ## Why do I see duplicate projects in the Project Information data?
 
