@@ -1,6 +1,6 @@
 [Home](Home)
 
-[Data Analysis FAQ](Analysis-FAQ)
+[Data Analysis FAQ](Data-Analysis-FAQ)
 
 [Data Field Specification](SPEC)
 
