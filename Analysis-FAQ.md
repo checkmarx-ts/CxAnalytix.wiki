@@ -100,7 +100,7 @@ One method is to find the vulnerability where the `Status` field is **New**.  Th
 * The report for the scan could not be retrieved at the time CxAnalytix performed the crawl for scans.
 * Data retention has been run and the first scan was purged prior to CxAnalytix crawling the scans.
 
-A more general method may be to use the compound identifier for tracking vulnerabilities across scans that is associated with the sample containing the earliest value in the `ScanFinished` field.
+A more general method may be to use the compound identifier for tracking vulnerabilities across scans and determine which scan is associated with the sample containing the earliest value in the `ScanFinished` field.
 
 
 ## How do I detect when a vulnerability was resolved?
