@@ -141,6 +141,7 @@ using OSA.)
 
 * CustomFields *(Only included if custom fields are defined for the project.  Structure is dynamically generated using custom field name/value elements.)*
 * InstanceId *(Only included if an instance id is configured)*
+* LastCrawlDate *(v >= 1.2.2)*
 * Policies *(M&O is required to support policy assignment)*
 * Preset
 * ProjectId
