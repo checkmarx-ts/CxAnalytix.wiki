@@ -31,6 +31,16 @@ Note: you may need to reboot after the install.
 
 Microsoft provides [detailed documentation](https://docs.microsoft.com/en-us/dotnet/core/install/linux) explaining how to install the .Net Core runtime and SDK on various Linux platforms.
 
+## Regression Testing
 
+A basic regression testing tool can be found in the `RegressionTester` project.  The idea is to compare the data output of a previous version with the data output of the program including new code changes.  In theory, crawling the same instance of SAST with a previous version and a modified version should produce similar data sets.  If new fields are added as part of the new modifications, these are detected when possible but does not necessarily indicate there is a problem.
+
+The tool assumes that the log output is used and the filenames for the logs are using names that are specified in the default log4net configuration.
+
+Some of the basic regression tests:
+
+* Check for duplicate records within a data set.
+* Detect missing or added fields between data sets.
+* Verify record field values for fields found in both data sets have identical values when the values are should not have been changed due to the crawl. (e.g. the date the scan report is generated is ignored since it will be different in each data set).
 
 
