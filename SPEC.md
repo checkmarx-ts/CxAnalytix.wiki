@@ -171,6 +171,7 @@ violation record.*
 * ScanProduct
 * ScanType
 * TeamName
+* ViolationId *(versions >= 1.2.2)*
 * ViolationName
 * ViolationOccurredDate
 * ViolationRiskScore
