@@ -13,7 +13,7 @@ When using the MongoDB Output component, it is not required to have Log4Net appe
 
 ~~The `ConnectionString` attribute contains a valid MongoDB connection URI.  The example `mongodb://localhost:27017/test` makes an unencrypted connection to MongoDB running on port 27017 on the local machine.  The database `test` is where the collections configured in [App.Config](Configure-App.config.md) will be created.~~
 
-*The `ConnectionString` attribute is deprecated.  It will still work for backwards compatibility purposes, but the connection configuration found in the [CxMongoConnection](CxMongoConnection.md) configuration element will override the connection defined in this attribute.  The value in this attribute is not encrypted on startup when running on platforms that support encrypting the configuration section.*
+*The `ConnectionString` attribute is deprecated.  It will still work for backwards compatibility purposes, but the connection configuration found in the [CxMongoConnection](Configure-CxMongoConnection) configuration element will override the connection defined in this attribute.  The value in this attribute is not encrypted on startup when running on platforms that support encrypting the configuration section.*
 
 The `GeneratedShardKeys` is optional and can contain zero or more `Spec` elements that defines a calculated "shard" or "partition" key added to each record written to the collection with `CollectionName`.  The primary use-case for this is for cloud-based MongoDB API-compatible document stores that automatically scale storage allocation using a field defined in the root of the document.
 
