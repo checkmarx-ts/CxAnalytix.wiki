@@ -12,3 +12,7 @@ Configuration values provided for this section can embed a reference to an envir
 ```
 <CxMongoConnection ConnectionString="mongodb://%COMPUTERNAME%:27017/%DBNAME%" />
 ```
+
+### URL Encoding of Special Characters
+
+Special characters in the connection URL should be [URL Encoded](https://www.w3schools.com/tags/ref_urlencode.ASP).
