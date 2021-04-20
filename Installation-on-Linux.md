@@ -2,6 +2,8 @@
 
 Microsoft provides [detailed documentation](https://docs.microsoft.com/en-us/dotnet/core/install/linux) explaining how to install the .Net Core runtime on various Linux platforms.  If you are not planning on doing any development with the CxAnalytix code, installing the SDK is not required.
 
+*It is not recommended to attempt to follow the "Manual Installation" instructions for the .Net Core install.  Please use your chosen Linux distribution's package manager to install .Net Core.*
+
 # CxAnalytix CLI Installation
 
 Due to Linux not requiring a file extension to indicate `dotnet` is executable, the name of the configuration file is a bit different.  Use the following command to make a symbolic link to the `dotnet.exe.config` file:
