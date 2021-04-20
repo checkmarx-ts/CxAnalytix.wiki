@@ -12,4 +12,4 @@ An example XML configuration file is shown below.  The `configuration` element c
 - **[CxAuditTrailRecords](Configure-CxAuditTrailRecords)**: The audit trail record name mapping for logger definitions or Mongo collections.
 - **[CxAuditTrailSupressions](Configure-CxAuditTrailSupressions)**: Configuration to suppress crawling of selected audit records.
 
-# TODO: A link will soon be posted here to the default configuration file.
+Please refer to the [default application](https://github.com/checkmarx-ts/CxAnalytix/blob/master/config_files/dotnet.exe.config) configuration file to for examples of the application configuration.
