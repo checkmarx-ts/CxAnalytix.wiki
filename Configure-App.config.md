@@ -1,6 +1,6 @@
 An example XML configuration file is shown below.  The `configuration` element contains sub-elements that contain the configuration attributes.  These sections are described below:
 
-- **`configSections`**: This is a .Net internal configuration that should not be modified.
+- **`configSections`**: This is a .Net internal configuration that should not be modified.  When upgrading to a new version of CxAnalytix, it is a good idea to compare this section with the XML configuration file that is provided with the new version.  The section from the new version is generally safe to merge with the same section in an existing XML configuration file.  Failure to do so may result in the inability to read new configuration options.
 - **[CxConnection](Configure-CxConnection)**: The server connection configuration.
 - **[CxCredentials](Configure-CxCredentials)**: Credentials used when connecting the the web api.
 - **[CxAnalyticsService](Configure-CxAnalytixService)**: Controls how the program executes.
