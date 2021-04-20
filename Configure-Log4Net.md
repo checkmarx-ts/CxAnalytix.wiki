@@ -27,3 +27,5 @@ In the following example XML snippet, the log is configured to be written to `C:
   </appender>
 
 ```
+
+Refer to the [default logging](https://github.com/checkmarx-ts/CxAnalytix/blob/master/config_files/log.log4net) configuration file for examples of a correct logging configuration.
