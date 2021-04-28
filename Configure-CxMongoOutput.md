@@ -14,9 +14,6 @@ When using the MongoDB Output component, it is not required to have Log4Net appe
 | Attribute | Required | Default Value | Description |
 | -- | -- | -- | -- |
 | ConnectionString | No | N/A | Deprecated, use [CxMongoConnection](Configure-CxMongoConnection) |
-| UseTransactions | No | False | *(version > 1.2.4)* Set to true to use transactions when writing scan data.  See: [MongoDB Transactions](Transactions-MongoDB) |
-| TransactionTimeoutSeconds | No | 60 | *(version > 1.2.4)* The number of seconds for which a transaction context is valid.  The transaction context will close automatically after the specified time and discard any commits. |
-
 
 #### Shard Key Generation
 
@@ -27,7 +24,7 @@ In the `Spec` element, the `KeyName` attribute is the name of the field added to
 When the `NoHash` attribute is `false`, the shard key is composed and then written in the field as a Base-64 encoded SHA-256 hash. If set to `true`, the shard key value is written as the raw text created from the format spec.
 
 ```
-  <CxMongoOutput UseTransactions="true" TransactionTimeoutSeconds="300">
+  <CxMongoOutput>
     <GeneratedShardKeys>
       <Spec KeyName="pkey" CollectionName="SAST_Scan_Summary" FormatSpec="{ScanType}-{ScanFinished:yyyy-dddd}"  />
       <Spec KeyName="pkey" CollectionName="SAST_Scan_Detail" FormatSpec="{ScanType}-{QueryGroup}-{ScanFinished:yyyy-dddd}" NoHash="true" />
