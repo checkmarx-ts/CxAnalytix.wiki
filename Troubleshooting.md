@@ -24,3 +24,35 @@ All network I/O can be captured by adding a logger to the log4net configuration 
     <level value="TRACE_NETWORK" />
 </logger>
 ```
+
+## Execution Logging Verbosity
+
+The `TRACE_NETWORK` log level setting as described above is generally only useful in the `CxRestClient.IO` namespace.  It can also be applied at the root level logger to increase the verbosity of logging to the entire application to the maximum level possible:
+
+```
+  <root>
+    <level value="TRACE_NETWORK" />
+    <appender-ref ref="Console" />
+    <appender-ref ref="RollingFile" />
+  </root>
+```
+
+Applying `TRACE_NETWORK` at the root level is really not recommended.  A level of logging that increases the verbosity of execution logging but excludes network traffic is `TRACE`:
+
+```
+  <root>
+    <level value="TRACE" />
+    <appender-ref ref="Console" />
+    <appender-ref ref="RollingFile" />
+  </root>
+```
+
+The `DEBUG` level of logging is less verbose than `TRACE` and should be the first choice for troubleshooting issues:
+
+```
+  <root>
+    <level value="DEBUG" />
+    <appender-ref ref="Console" />
+    <appender-ref ref="RollingFile" />
+  </root>
+```
