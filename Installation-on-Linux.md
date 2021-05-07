@@ -4,6 +4,11 @@ Microsoft provides [detailed documentation](https://docs.microsoft.com/en-us/dot
 
 *It is not recommended to attempt to follow the "Manual Installation" instructions for the .Net Core install.  Please use your chosen Linux distribution's package manager to install .Net Core.*
 
+## Red Hat Enterprise Linux 8
+
+`sudo yum update -y ; sudo yum install -y dotnet-runtime-3.1`
+
+
 # CxAnalytix CLI Installation
 
 Due to Linux not requiring a file extension to indicate `dotnet` is executable, the name of the configuration file is a bit different.  Use the following command to make a symbolic link to the `dotnet.exe.config` file:
