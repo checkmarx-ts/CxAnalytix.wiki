@@ -1,6 +1,8 @@
 # MongoDB and MongoDB-Compatible APIs
 
-Testing has been performed with a simple MongoDB installation.  Multi-regional and clustered MongoDB instances should work without issue, but this has not been verified.  Cloud-based document databases (e.g. CosmoDB, DocumentDB, etc) that provide a MongoDB API compatible interface may work as-is, but have not yet been tested.
+Testing is typically performed with a simple MongoDB installation.  Customers have connected CxAnalytix to a clustered MongoDB instance using the MongoDB connection URL that defines primary and secondary cluster nodes.  A [DocumentDB](https://aws.amazon.com/documentdb/) is also possible using the MongoDB connection URL.  The MongoDB URL will need to be XML escaped for parameter separators `&` to use `&amp;` and any special characters in the parameters should be [URL Encoded](https://www.w3schools.com/tags/ref_urlencode.ASP).
+
+A connection to [CosmoDB](https://azure.microsoft.com/en-us/services/cosmos-db/) has not been tested but should work the same as when connecting to MongoDB or DocumentDB.  One caveat is that the maximum document size for CosmoDB is 2MB where the maximum document size for MongoDB/DocumentDB is 16MB.  It is possible that code snippets could push vulnerability detail documents beyond the 2MB limit for CosmoDB.
 
 ## Bring Your Own Indexing
 
