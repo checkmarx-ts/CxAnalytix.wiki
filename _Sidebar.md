@@ -6,6 +6,8 @@
 
 [Deployment Guide](Deployment-Home)
 
+[Pseudo Transactions](Pseudo-Transactions)
+
 [Installing](Installation-Home)
 
 [Configuring](Configure-Home)
