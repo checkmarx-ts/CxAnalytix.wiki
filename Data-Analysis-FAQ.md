@@ -38,6 +38,7 @@ There are several variables that affect how vulnerabilities can change over time
 
 ## How do I identify a SAST vulnerability across multiple scans?
 
+
 This would require the use of the [SAST Vulnerability Details](https://github.com/checkmarx-ts/CxAnalytix/wiki/SPEC#sast-vulnerability-details) record set.  The samples in this record set contain the flattened path of each vulnerability and would therefore need to be filtered to reduce the number of samples for analysis.  Filtering the samples where `NodeId` is `1` is usually sufficient to reduce the records for this type of analysis.
 
 Most approaches make the wrong assumption that `SimilarityId` can be used to identify each vulnerability across scans.  This does not work due to:
@@ -70,6 +71,9 @@ One caveat is that `QueryGroup` is mainly a composition of `QueryLanguage` and t
 
 Using fields that have meanings that can change may produce some unexpected analysis results.
 
+### Aggregation of Data from Multiple SAST Instances
+
+If you have multiple SAST instances and are aggregating the data into a single store, add `InstanceId` as part of the unique identifier.
 
 ### Examples of Compound Identifiers for Tracking Vulnerabilities Across Scans
 
