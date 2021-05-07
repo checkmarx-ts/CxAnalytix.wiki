@@ -19,6 +19,16 @@ sudo chown root:root /etc/zypp/repos.d/microsoft-prod.repo
 sudo zypper install -y dotnet-runtime-3.1
 ```
 
+### Ubuntu 20.04
+
+```
+wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+sudo dpkg -i packages-microsoft-prod.deb
+sudo apt-get update -y
+sudo apt-get install -y dotnet-runtime-3.1
+```
+
+
 # CxAnalytix CLI Installation
 
 Due to Linux not requiring a file extension to indicate `dotnet` is executable, the name of the configuration file is a bit different.  Use the following command to make a symbolic link to the `dotnet.exe.config` file:
