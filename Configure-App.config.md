@@ -8,6 +8,8 @@ An example XML configuration file is shown below.  The `configuration` element c
 - **[CxLogOutput](Configure-CxLogOutput)**: Configuration for the Logging Output component.
 - **[CxMongoOutput](Configure-CxMongoOutput)**: Configuration for the MongoDB Output component.
 - **[CxMongoConnection](Configure-CxMongoConnection)**: Configure the connection for MongoDB.
+- **[AMQPConnection](Configure-AMQPConnection)**: Configuration for AMQP endpoint connections.
+- **[AMQPConfig](Configure-AMQPConfig)**: Configuration for AMQP record handling.
 - **[CxDB](Configure-CxDB)**: Configuration for the CxSAST audit database connection.
 - **[CxAuditTrailRecords](Configure-CxAuditTrailRecords)**: The audit trail record name mapping for logger definitions or Mongo collections.
 - **[CxAuditTrailSupressions](Configure-CxAuditTrailSupressions)**: Configuration to suppress crawling of selected audit records.
