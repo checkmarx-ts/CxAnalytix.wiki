@@ -59,6 +59,22 @@ Modify the remaining attributes based on your chosen output method.
 |PolicyViolationsRecordName|Set to the name of the collection where Policy Violation records will be written. |
 
 
+
+
+#### Attributes for AMQP Output
+
+| Attribute | Description |
+| --- | --- |
+|OutputFactoryClassPath| Must be `CxAnalytix.Out.AMQPOutput.AMQPOutFactory, AMQPOutput` otherwise the output component will not load properly. |
+|SASTScanSummaryRecordName|The value of the message `Type` attribute and default routing key for this record type.  Also used to configure record-specific options in the [AMQPConfig element](Configure-AMQPConfig).|
+|SASTScanDetailRecordName|The value of the message `Type` attribute and default routing key for this record type.  Also used to configure record-specific options in the [AMQPConfig element](Configure-AMQPConfig). |
+|SCAScanSummaryRecordName|The value of the message `Type` attribute and default routing key for this record type.  Also used to configure record-specific options in the [AMQPConfig element](Configure-AMQPConfig).  |
+|SCAScanDetailRecordName|The value of the message `Type` attribute and default routing key for this record type.  Also used to configure record-specific options in the [AMQPConfig element](Configure-AMQPConfig). |
+|ProjectInfoRecordName|The value of the message `Type` attribute and default routing key for this record type.  Also used to configure record-specific options in the [AMQPConfig element](Configure-AMQPConfig). |
+|PolicyViolationsRecordName|The value of the message `Type` attribute and default routing key for this record type.  Also used to configure record-specific options in the [AMQPConfig element](Configure-AMQPConfig). |
+
+
+
 ### Environment Variable Substitution
 Configuration values provided for this section can embed a reference to an environment variable by delimiting the name of the variable with `%`.  While this is typically a construct used on Windows, this applies to all platforms.  Example:
 
