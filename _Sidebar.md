@@ -21,3 +21,5 @@
 * &nbsp;&nbsp;&nbsp;&nbsp;[Splunk](Splunk)
 
 * &nbsp;&nbsp;&nbsp;&nbsp;[MongoDB](MongoDB)
+
+* &nbsp;&nbsp;&nbsp;&nbsp;[AMQP](AMQP)
