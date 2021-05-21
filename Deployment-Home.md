@@ -10,7 +10,7 @@ Basic system specification:
 * CPU Cores should be 1 more than the configured number of concurrent scan threads (i.e. *number of threads + 1*)
 * At least 1TB of space if storing extraction data for 2 weeks or less if you expect < 100 scans every 2 hours
 
-### MongoDB Sizing
+## MongoDB Sizing
 
 If persisting the extracted data in MongoDB, there is not set guide to sizing.  Several variables should be considered in selection of system sizing.
 
@@ -33,3 +33,16 @@ Please view the [connection diagram documentation](Deployment-Connections) for d
 The state files should be archived periodically to ensure crawling does not re-crawl existing scans.  The state files are written to the path specified by the `StateDataStoragePath` attribute in the [CxAnalytixService](Configure-CxAnalytixService) configuration section.
 
 If running CxAnalytix as a Docker container, the default location `/var/cxanalytix` should be mapped to a volume so that the files are persistent across Docker container executions.
+
+## Checkmarx Application Service Account
+
+CxAnalytix requires a SAST service account to log in to the SAST APIs to crawl scans.  The service account has the following requirements:
+
+* It should be assigned at a team level that allows visibility to all projects that require crawling.  Usually this is the `/CxServer` team but will depend on your team organization.  Any projects assigned to teams above or at a sibling level of the service account's assigned team will not be visible to crawling requests.
+* A role named `CxAnalytix` should be created and assigned to the service account user.  The role should have the following minimum permissions:
+  * SAST->Project & Scans->Save Sast Scan
+  * Reports->Generate Scan Reports
+
+
+If there are log messages indicating `403: Forbidden` when attempting to access SAST REST API methods, this usually indicates the `CxAnalytix` role does not have appropriate privileges.
+
