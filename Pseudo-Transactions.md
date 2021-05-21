@@ -1,4 +1,3 @@
-# Pseudo Transactions
 
 When extracting scan data via the SAST API, it is subject to network errors or server outages that are unpredictable.  If there is an outage during a crawl, versions of CxAnalytix would stop crawling at the time of the error.  It is also possible for the machine hosting CxAnalytix to reboot or the CxAnalytix process to be interrupted.  Interruptions would potentially result in missing or duplicate data depending on where the interruption was encountered.
 
