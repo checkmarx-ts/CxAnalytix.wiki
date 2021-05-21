@@ -10,7 +10,8 @@ An example AMQPConfig element is shown below:
 		</MessageHeaders> 
 	</Record>
 
-	<Record Name="SAST_Scan_Detail" Exchange="foo" TopicSpec="{ScanType}.{NodeId}.{Status}.{ResultSeverity}.{QueryLanguage}.{QueryName}">
+	<Record Name="SAST_Scan_Detail" Exchange="foo" 
+          TopicSpec="{ScanType}.{NodeId}.{Status}.{ResultSeverity}.{QueryLanguage}.{QueryName}">
 		<Filter Mode="Reject">
 			<Fields>
 				<Field Name="NodeCodeSnippet"/>
