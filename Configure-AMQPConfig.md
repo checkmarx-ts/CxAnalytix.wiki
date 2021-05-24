@@ -72,7 +72,10 @@ An optional sub-element of the Fields element.  This defines the fields that wil
 ### MessageHeaders Element
 An optional sub-element of the Record element. Contains list of zero or more Header elements with key/value pairs that will be used to set the AMQP message header.  This is commonly used to enable routing of messages using a [Header Exchange](https://www.rabbitmq.com/tutorials/amqp-concepts.html#exchange-headers).
 
-By default, one header `Generation` with the value of `0` is set regardless of if this element is provided or not.  Headers with the key value of `Generation` set here are rejected.
+By default, one header `Generation` with the value of `0` is set regardless of if this element is provided or not.  Headers with the key value of `Generation` set here are rejected.  
+
+Implementations made for recalculating derived data sets from replaying messages can utilize header exchanges to filter messages by Generation value.  Generation 0 messages should always be considered as the initial data generation.
+
 
 ### Header Element
 An optional sub-element of the MessageHeaders element.
