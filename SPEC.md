@@ -30,6 +30,7 @@ using OSA.)
 * ScanComments
 * ScanFinished
 * ScanId
+* ScanProcessingEngine *(as of v1.3.1)*
 * ScanProduct
 * ScanRisk
 * ScanRiskSeverity
@@ -43,6 +44,7 @@ using OSA.)
 ## SAST Vulnerability Details
 
 * FalsePositive
+* FirstDetectionDate *(as of v1.3.1)*
 * InstanceId *(Only included if an instance id is configured)*
 * NodeCodeSnippet
 * NodeColumn
