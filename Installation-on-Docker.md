@@ -1,6 +1,10 @@
 # CxAnalytix Docker Image
 
-CxAnalytix is published as a docker image on [Docker Hub](https://hub.docker.com/r/checkmarxts/cxanalytix/tags?page=1&ordering=last_updated).  You can reference the image using `checkmarxts/cxanalytix:latest` or by a specific version tag such as `checkmarxts/cxanalytix:v1.2.2`.  Executing the image starts the CxAnalytixDaemon that will crawl for new scans every 2 hours and output data to log files.
+CxAnalytix is published as a docker image on [Checkmarx TS Packages](https://github.com/checkmarx-ts/CxAnalytix/pkgs/container/cxanalytix%2Fcxanalytix).  You can reference the image using `ghcr.io/checkmarx-ts/cxanalytix/cxanalytix:<tag>` where *tag* can be:
+
+* `latest` to get the latest release
+* v*x.x.x* to get a specific release version
+* pr*x.x.x* to get a specific pre-release version
 
 
 ## No Configuration Operation
@@ -22,13 +26,13 @@ The default configuration will be unlikely to be sufficient for most needs.  The
 
 ### Extending the CxAnalytix Docker Image
 
-The base docker image can be customized using `FROM checkmarxts/cxanalytix:latest` and copying the `CxAnalytixDaemon.log4net` and `dotnet.config` files to `/etc/cxanalytix`. You can refer to the [Dockerfile](https://github.com/checkmarx-ts/CxAnalytix/blob/master/Dockerfile) to re-use the `ENTRYPOINT` or provide your own entry point.
+The base docker image can be customized using `FROM ghcr.io/checkmarx-ts/cxanalytix/cxanalytix:<tag>` and copying the `CxAnalytixDaemon.log4net` and `dotnet.config` files to `/etc/cxanalytix`. You can refer to the [Dockerfile](https://github.com/checkmarx-ts/CxAnalytix/blob/master/Dockerfile) to re-use the `ENTRYPOINT` or provide your own entry point.
 
 The state file storage location can be configured in the custom configuration files to persist the state files across container invocations.
 
 ### Mapping Custom Volumes
 
-Custom volume mounts can be mapped to various locations when running the `checkmarxts/cxanalytix:latest` Docker image.
+Custom volume mounts can be mapped to various locations when running the CxAnalytix Docker image.
 
 | Location | Description |
 | --- | --- |
