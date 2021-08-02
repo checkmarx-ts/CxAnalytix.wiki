@@ -8,6 +8,8 @@ It would be ideal to use a transactional context when writing the vulnerability 
 
 Therefore the idea of a pseudo-transaction has been implemented.  In a pseudo-transaction, all output intended to be written is queued to shared memory until such time that the complete set of vulnerability data is completed.  If the complete vulnerability data for a scan is written, the transaction is "committed" via a fast iteration of the queued data.  This limits the chances that partial or duplicate data will appear in the data store.
 
+Using Pseudo Transactions comes at a performance cost;  it is not recommended to use Pseudo Transactions while performing the initial crawl of your data.  
+
 Pseudo transactions are not foolproof; as long as the CxAnalytix process is gracefully exited, writes should complete before the process ends.  Killing the CxAnalytix process so that it does not exit in response to a request to end could result in partial or duplicate data written to the data store.  Graceful exit of CxAnalytix can be achieved using the following methods:
 
 * **CxAnalytixCLI** - CTRL-C
