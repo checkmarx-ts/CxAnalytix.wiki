@@ -6,7 +6,7 @@ An example of the execution configuration element is shown below:
 
 
 ```
-  <CxAnalyticsService ConcurrentThreads="2" StateDataStoragePath=".\"
+  <CxAnalyticsService EnablePseudoTransactions="false" ConcurrentThreads="2" StateDataStoragePath=".\"
                       ProcessPeriodMinutes="120"
                       OutputFactoryClassPath="CxAnalytics.Out.Log4NetOutput.LoggerOutFactory, Log4NetOutput"
                       SASTScanSummaryRecordName="RECORD_SAST_Scan_Summary"
@@ -28,6 +28,7 @@ The configuration of the fields in this elemen varies depending on which output 
 |StateDataStoragePath| A path to a folder where the state data that is persisted between each scan is stored. **It is an exceptionally good idea to periodically back up the state data file.**  The state data file is used to store the scans to crawl on each execution; the initial execution crawls ALL scans and creates the state data file named `CxAnalytixExportState.json`.  The file can be deleted to force a full scan crawl.|
 |ProcessPeriodMinutes| *(Ignored by the CxAnalytixCLI)* The number of minutes between performing crawls for new scan results.|
 |InstanceId| *(Optional)* A static value added to each data record to indicate the SAST instance from which the record originated. |
+|EnablePseudoTransactions| *(Optional)* Defaults to `false`.  Set to `true` to enable [Pseudo Transactions](Pseudo-Transactions).
 
 
 Modify the remaining attributes based on your chosen output method.
