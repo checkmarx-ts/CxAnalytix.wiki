@@ -107,6 +107,11 @@ One method is to find the vulnerability where the `Status` field is **New**.  Th
 A more general method may be to use the compound identifier for tracking vulnerabilities across scans and determine which scan is associated with the sample containing the earliest value in the `ScanFinished` field.
 
 
+### FirstDetectionDate
+
+As of SAST 9.3 and CxAnalytix 1.3.1, the field `FirstDetectionDate` is part of the [data output specification](SPEC).  Scans executed prior to 9.3 will not have a valid value for `FirstDetectionDate`.  
+
+
 ## How do I detect when a vulnerability was resolved?
 
 This depends on how your organization defines the criteria for a "resolved vulnerability".
