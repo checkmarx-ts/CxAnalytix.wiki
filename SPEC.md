@@ -14,12 +14,14 @@ using OSA.)
 * EngineStart
 * FailedLinesOfCode
 * FileCount
+* High
 * Information
 * Initiator
 * InstanceId *(Only included if an instance id is configured)*
 * Languages
 * LinesOfCode
 * Low
+* Medium
 * PoliciesViolated *(Requires M&O to be running and policies assigned to have any meansing)*
 * PolicyViolations *(Requires M&O to be running and policies assigned to have any meansing)*
 * Preset
