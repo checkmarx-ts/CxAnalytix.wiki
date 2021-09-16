@@ -8,7 +8,7 @@ An example of the execution configuration element is shown below:
 ```
   <CxAnalyticsService EnablePseudoTransactions="false" ConcurrentThreads="2" StateDataStoragePath=".\"
                       ProcessPeriodMinutes="120"
-                      OutputFactoryClassPath="CxAnalytics.Out.Log4NetOutput.LoggerOutFactory, Log4NetOutput"
+                      OutputFactoryClassPath="CxAnalytix.Out.Log4NetOutput.LoggerOutFactory, Log4NetOutput"
                       SASTScanSummaryRecordName="RECORD_SAST_Scan_Summary"
                       SASTScanDetailRecordName="RECORD_SAST_Scan_Detail"
                       SCAScanSummaryRecordName="RECORD_SCA_Scan_Summary"
@@ -37,7 +37,7 @@ Modify the remaining attributes based on your chosen output method.
 
 | Attribute | Description |
 | --- | --- |
-|OutputFactoryClassPath| Must be `CxAnalytics.Out.Log4NetOutput.LoggerOutFactory, Log4NetOutput` otherwise the output component will not load properly.  |
+|OutputFactoryClassPath| Must be `CxAnalytix.Out.Log4NetOutput.LoggerOutFactory, Log4NetOutput` otherwise the output component will not load properly.  |
 |SASTScanSummaryRecordName| The value matches the `name` attribute of the `<logger>` element in the [Log4Net](Configure-Log4Net) configuration that will log SAST Scan Summary records.|
 |SASTScanDetailRecordName|The value matches the `name` attribute of the `<logger>` element in the [Log4Net](Configure-Log4Net) configuration that will log SAST Scan Detail records.|
 |SCAScanSummaryRecordName|The value matches the `name` attribute of the `<logger>` element in the [Log4Net](Configure-Log4Net) configuration that will log OSA Scan Summary records.|
