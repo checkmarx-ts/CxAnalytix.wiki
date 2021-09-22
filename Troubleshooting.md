@@ -15,13 +15,23 @@ Try setting your current directory to the same directory as the CxAnalytixCLI.dl
 ```cd C:\ProgramData\checkmarx\CxAnalytix\artifacts\Release\```
 
 
-## Trace Network I/O
+## Trace Web API I/O Data
 
-All network I/O can be captured by adding a logger to the log4net configuration with the following lines:
+All data I/O with the web APIs can be captured by adding a logger to the log4net configuration with the following lines:
 
 ```
 <logger name="CxRestClient.IO">
     <level value="TRACE_NETWORK" />
+</logger>
+```
+
+## Trace Web API Operations
+
+Capturing the web API data I/O generates a large amount of logging data.  A reduced set of data showing web API requests, timings, and response statuses can be captured by adding the following logger to the log4net configuration:
+
+```
+<logger name="CxRestClient.Utility">
+  <level value="TRACE" />
 </logger>
 ```
 
