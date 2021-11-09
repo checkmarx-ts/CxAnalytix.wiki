@@ -8,19 +8,19 @@ The [Splunk Universal Forwarder](https://www.splunk.com/en_us/download/universal
 Assuming an installed forwarder is able to connect to the desired Splunk instance, create the [`inputs.conf`](https://docs.splunk.com/Documentation/Splunk/8.0.2/Admin/Inputsconf) file at the appropriate location (e.g. `\etc\apps\splunkclouduf\default\inputs.conf`).  In the [`inputs.conf`](https://docs.splunk.com/Documentation/Splunk/8.0.2/Admin/Inputsconf) file, create monitoring stanzas appropriate for each type of record. An example of `inputs.conf`:
 
 ```
-[monitor://{path to logs}/CxAnalytixService*log*]
+[monitor://{path to logs}/CxAnalytixService...]
 sourcetype=CxAnalytix_app
 
-[monitor://{path to logs}/sast_scan_summary*log*]
+[monitor://{path to logs}/sast_scan_summary...]
 sourcetype=sast_scan_summary
 
-[monitor://{path to logs}/sast_scan_detail*log*]
+[monitor://{path to logs}/sast_scan_detail...]
 sourcetype=sast_scan_detail
 
-[monitor://{path to logs}/sast_project_info*log*]
+[monitor://{path to logs}/sast_project_info...]
 sourcetype=sast_project_info
 
-...
+...etc...
 
 ```
 
