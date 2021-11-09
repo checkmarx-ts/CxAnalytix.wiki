@@ -27,11 +27,14 @@ sourcetype=sast_project_info
 
 ## Configuring the Source Types on the Server
 
-The source types on the Splunk server need to be configured to appropriately parse JSON.  This can be done using [`props.conf`](https://docs.splunk.com/Documentation/Splunk/8.0.2/Admin/Propsconf) or through the Splunk UI.  (The use of [`props.conf`](https://docs.splunk.com/Documentation/Splunk/8.0.2/Admin/Propsconf) on the server side is only supported in Splunk Enterprise.)  A source type should be created the matches each record output source types as defined in [`inputs.conf`](https://docs.splunk.com/Documentation/Splunk/8.0.2/Admin/Inputsconf).  The following 2 configuration options need to be added to the sourcetype:
+The source types on the Splunk server need to be configured to appropriately parse JSON.  This can be done using [`props.conf`](https://docs.splunk.com/Documentation/Splunk/latest/Admin/Propsconf) (only available in Splunk Enterprise) or through the Splunk UI. A source type should be created the matches each record output source types as defined in [`inputs.conf`](https://docs.splunk.com/Documentation/Splunk/latest/admin/inputsconf).  
+
+The following configuration options need to be added to each sourcetype:
 
 ```
 LINE_BREAKER=([\r\n]+)
 KV_MODE=json
 TRUNCATE=0
 SHOULD_LINEMERGE=false
+
 ```
