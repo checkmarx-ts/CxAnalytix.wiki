@@ -38,3 +38,28 @@ TRUNCATE=0
 SHOULD_LINEMERGE=false
 
 ```
+
+## Extracting Timestamps
+
+The source data contains timestamp fields that can be used as the timestamp Splunk uses when indexing the data.  Without specifying how to extract the timestamp properly from each source type, the timestamp will default to the timestamp when the data was indexed.  This may work for current data, but data searches will also return historical data that is outside of the selected search time frame.
+
+For the SAST Scan Summary and Detail source types, this configuration option should be added:
+
+```
+TIME_PREFIX=^.*ScanFinished".+?"
+```
+
+For the SAST Project Info source type, this configuration option should be added:
+
+```
+TIME_PREFIX=^.*LastCrawlDate".+?"
+```
+
+For the SAST Policy Violation source type, this configuration option should be added:
+
+```
+TIME_PREFIX=^.*ViolationOccurredDate".+?"
+```
+
+
+
