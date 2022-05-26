@@ -38,6 +38,7 @@ There are several variables that affect how vulnerabilities can change over time
 
 ## How do I identify a SAST vulnerability across multiple scans?
 
+*To set expecations, it is important to note that code can change over time that is vulnerable to the same detected vulnerability.  Humans may look at two sets of code and understand that it is the same code, but it is not a simple task to perform the same evaluation algorithmically.  Identifying complete uniqueness of a particular vulnerability requires virtually no code changes over time.  When developing software, however, it is often the case that the entirety of the code does not change every time it is scanned.  The methods desribed here will provide a way to generate a unique identifier that is "unique enough" to trace the lifecycle of a specific vulnerability.*
 
 This would require the use of the [SAST Vulnerability Details](https://github.com/checkmarx-ts/CxAnalytix/wiki/SPEC#sast-vulnerability-details) record set.  The samples in this record set contain the flattened path of each vulnerability and would therefore need to be filtered to reduce the number of samples for analysis.  Filtering the samples where `NodeId` is `1` is usually sufficient to reduce the records for this type of analysis.
 
@@ -96,6 +97,121 @@ Using `TeamName` in place of `ProjectId` will effectively allow vulnerabilities 
 * Projects can be moved to different teams.  Moving a project to a new team will change the timeline for the vulnerability given historical samples will reflect the team name at the time the sample was recorded.
 * It may not be possible to determine when a vulnerability was resolved since it will require all projects in the team that report the vulnerability to perform a scan that no longer contains the vulnerability.  
 
+---
+
+## Why is the count of unique vulnerabilities different than the count of vulnerabilities found in the Scan Summary record?
+
+This is usually due to a duplicate `SimilarityId` for multiple reported data flow paths causing fingerprinted vulnerabilities to coalesce into a single vulnerability.  Vulnerabilities with the same `SimilarityId` are treated as the same vulnerability in SAST, even if each reported vulnerability flows through different code or exists in different files.  This is mostly observed when triage changes for a vulnerability propagate across all projects on a team.
+
+There are many reasons why duplicate `SimilairtyId` values will be generated. Copy/paste code, while not common in most code, can generate duplicate `SimilarityId` data flows.  The duplicate data flows often occur when:
+
+* The source and sink nodes for multiple distinct paths are the same.
+* The source and sink nodes contain code that is the same.
+
+
+
+### Example
+
+Consider this code sample that produces 3 SQL Injection vulnerabilties:
+
+```
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Data.SqlClient;
+using System.IO;
+using System.Text;
+
+namespace webapp.Pages
+{
+    public class IndexModel : PageModel
+    {
+
+        private String getField(String[] fields, int index)
+        {
+            return Request.Form[fields[index]];
+        }
+
+
+        public void OnPost()
+        {
+
+            String[] fieldNames = {"A", "B", "C"};
+            int curField = 0;
+                        
+            SqlConnection con = new SqlConnection();
+
+            String response = String.Empty;
+            String dbData = null;
+            
+            dbData = new SQLCommand($"SELECT * FROM SomeTable WHERE SomeColumn = '{getField(fieldNames, curField)}'", con).ExecuteScalar();
+            if (dbData != null)
+              response += $"Field A: {dbData}<P>";
+            
+            curField++;
+
+            dbData = new SQLCommand($"SELECT * FROM SomeTable WHERE SomeColumn = '{getField(fieldNames, curField)}'", con).ExecuteScalar();
+            if (dbData != null)
+              response += $"Field B: {dbData}<P>";
+
+            curField++;
+
+            dbData = new SQLCommand($"SELECT * FROM SomeTable WHERE SomeColumn = '{getField(fieldNames, curField)}'", con).ExecuteScalar();
+            if (dbData != null)
+              response += $"Field C: {dbData}<P>";
+            
+            Response.Body.Write(new ReadOnlySpan<byte>(Encoding.UTF8.GetBytes (response.ToArray ()) ) );
+        }
+    }
+}
+
+```
+
+The SQL Injection vulnerabilties have the same source line and a unique sink line, but the `SimilarityId` is the same for all vulnerabilities.  This means that a triage change for only one vulnerabilitiy will apply it to all vulnerabilities with the same `SimilarityId`, as shown in the animation below:
+
+![CxAnalytix SimilarityId Example](Data-Analysis-FAQ-SimId.gif)
+
+Reviewing the XML report confirms the `SimilarityId` is the same for all SQL Injection data flow paths:
+
+![CxAnalytix SimilarityId XML Report Example](Data-Analysis-FAQ-SimId-XML.png)
+
+### Coalescing Vulnerabilities Considerations
+
+Fingerprinting vulnerabilities as "unique" as disussed in the [previous FAQ section](#how-do-I-identify-a-SAST-vulnerability-across-multiple-scans?) will coalesce vulnerabilities with duplicate `SimilarityId` into a single vulnerability in some cases.  The reason for this is that the fields used to compose the vulnerability fingerprint will be the same for each vulnerability.  In the example code above, the first node in each result path has the same values for `NodeLine` and `NodeFileName`.  If those values were used as the segments in identifying the fingerprint, the vulnerabilities would calculate the same fingerprint.
+
+From a code semantics perspective, the the fingerprinting method used to identify vulnerabilities may be unique enough.  If the code involved in the vulnerability is so similar that it generates data flows that are nearly identical, isn't it the same vulnerability?  
+
+A code fix for only one data flow would leave the remaining data flows still vulnerable; this would mean the vulnerability is not completely remediated.  If attempting to measure SLA compliance with the state of an open vulnerability, a complete fix is usually the desired outcome.  The vulnerabilities in the example demonstrate that fixing one vulnerability would leave the others open and in need to remediation, which is usually going to be considered to be the correct state of a partial fix.
+
+---
+
+## Obtaining Vulnerability New/Resolved/Recurrent Counts Between Scans
+
+If you're interested in obtaining only deltas of vulnerability counts between scans to track changes, uniquely identifying vulnerabilities is likely not required.
+
+When performing total calculations, it is often the case that the totals are grouped by severity.  The `QuerySeverity` and `ResultSeverity` can be used for this grouping.
+
+* `ResultSeverity` is a value that can be changed during result triage.  It defaults to the `QuerySeverity` value, but may be changed by a user. The project state view in the Checkmarx web client calculates totals using the result severity.
+* `QuerySeverity` is the default severity of the query that can be changed by CxAudit query overrides.
+
+The SAST UI totals will not count vulnerabilities marked as Not Exploitable, so filtering the Not Exploitable vulnerabilities from the counts would be require to get a match of the SAST UI.
+
+---
+
+## Calculating New Vulnerability Counts
+
+The 'Status' field in the [SAST Vulnerability Details](https://github.com/checkmarx-ts/CxAnalytix/wiki/SPEC#sast-vulnerability-details) record will have the value **New** to indicate the vulnerability has been detected for the first time in a scan for the project.
+
+'Status' with the value of **Recurrent** means that this vulnerability has been reported previously for one or more scans in the same project.  The vulnerability could be new to the most recent scan under some conditions:
+
+* The vulnerability was previously remediated and then re-introduced into the code.
+* Preset changes removed a query from previous scans before being changed again to add the query back into the latest scans.
+* Exclusion adjustments change the scope of scanned code and removed the vulnerable code from a prior scan before being adjusted again to add the code back into recent scans.
+
+---
 
 ## How do I detect when a vulnerability first appeared?
 
@@ -111,6 +227,7 @@ A more general method may be to use the compound identifier for tracking vulnera
 
 As of SAST 9.3 and CxAnalytix 1.3.1, the field `FirstDetectionDate` is part of the [data output specification](SPEC).  Scans executed prior to 9.3 will not have a valid value for `FirstDetectionDate`.  
 
+---
 
 ## How do I detect when a vulnerability was resolved?
 
@@ -159,10 +276,22 @@ the `ScanFinished` value of <em><b>S<sub>most-recent-found</sub></b></em>
 The `ScanFinished` value for <em><b>S<sub>most-recent-fixed</sub></b></em> is the latest date on which
 <em><b>V<sub>T</sub></b></em> was resolved.
 
+### Additional Considerations
+
+As the code changes from scan to scan, it is possible the fields used in creating a fingerprint for the vulnerability may also change.  Changes in the fingerprint may lead to the assumption that the vulnerability is "closed" since the vulnerability no longer appears in the scan.  A new vulnerability will then appear as "open" given the new fingerprint has appeared.
+
+`FirstDetectionDate` is created based on the query and `SimilarityId`.  A scan may have multiple vulnerabilities reported having the same `SimilarityId`, therefore these results have the same `FirstDetectionDate`.  
+
+Methods for tracking the lifecycle of the vulnerability may need to consider this information to avoid resetting SLA aging constantly as code changes.  In many cases, however, the use of the fingerprint is sufficient given that code may not change often enough to perpetually reset SLAs.
+
+
+---
 
 ## Why do I see duplicate projects in the Project Information data?
 
 The [Project Information](https://github.com/checkmarx-ts/CxAnalytix/wiki/SPEC#project-information) is a sample of the current state of a project.  The fields indicate the state of the project at the time CxAnalytix performed the crawl scans on each project.
+
+---
 
 ## Why do I see that some projects don't get updated as often as others in Project Information data?
 
